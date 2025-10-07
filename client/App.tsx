@@ -9,6 +9,7 @@ import Businesses from "./pages/Businesses";
 import BusinessOnboarding from "./pages/BusinessOnboarding";
 import Automation from "./pages/Automation";
 import Reviews from "./pages/Reviews";
+import CompetitorAnalysis from "./pages/CompetitorAnalysis";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
@@ -36,6 +37,7 @@ function App() {
             <Route path="businesses/add" element={<BusinessOnboarding />} />
             <Route path="automation" element={<Automation />} />
             <Route path="reviews" element={<Reviews />} />
+            <Route path="reviews/competitor-analysis" element={<CompetitorAnalysis />} />
             <Route path="reports" element={<Reports />} />
 
             {/* Analytics - Google Search Console */}
