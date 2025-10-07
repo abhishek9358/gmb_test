@@ -16,6 +16,11 @@ const navigationItems = [
   { to: "/businesses", label: "Businesses", icon: Building2 },
   { to: "/automation", label: "Automation", icon: Zap },
   { to: "/reviews", label: "Reviews", icon: MessageSquare },
+  {
+    to: "/reviews/competitor-analysis",
+    label: "Competitor Analysis",
+    icon: BarChart3,
+  },
   { to: "/reports", label: "Reports", icon: BarChart3 },
   { to: "/analytics/search-console/overview", label: "GSC Overview", icon: BarChart3 },
   { to: "/analytics/search-console/performance", label: "GSC Performance", icon: BarChart3 },
