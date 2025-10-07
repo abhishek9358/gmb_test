@@ -31,7 +31,6 @@ import {
   Download,
   MessageSquare,
   Reply,
-  Sparkles,
   Star,
   TrendingUp,
 } from "lucide-react";
@@ -294,7 +293,7 @@ export function CompetitorDashboard() {
 
       toast({
         title: "Competitor added",
-        description: `${normalized.place_name} has been added to the analysis dashboard.",
+        description: `${normalized.place_name} has been added to the analysis dashboard.`,
       });
 
       return true;
@@ -357,7 +356,7 @@ export function CompetitorDashboard() {
       .map((row) =>
         row
           .map((value) => {
-            const stringValue = String(value).replace(/"/g, """");
+            const stringValue = String(value).replace(/"/g, '""');
             return `"${stringValue}"`;
           })
           .join(","),
@@ -413,7 +412,7 @@ export function CompetitorDashboard() {
       label: "Response Rate",
       value: formatPercentage(selectedMetrics.responseRate),
       icon: Reply,
-      helper: `${selectedMetrics.last30DayReviews} replies in last 30 days`,
+      helper: `${formatInteger(selectedMetrics.last30DayReviews)} replies in last 30 days`,
     },
     {
       key: "monthly-average",
@@ -590,7 +589,10 @@ export function CompetitorDashboard() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {latestReviews.map((review) => (
-              <CompetitorReviewCard key={`${review.author}-${review.parsedDate.toISOString()}`} review={review} />
+              <CompetitorReviewCard
+                key={`${review.author ?? "anonymous"}-${review.parsedDate.toISOString()}`}
+                review={review}
+              />
             ))}
           </div>
         )}
