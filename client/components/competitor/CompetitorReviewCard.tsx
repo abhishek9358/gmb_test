@@ -35,15 +35,21 @@ export function CompetitorReviewCard({ review }: CompetitorReviewCardProps) {
             <Star
               key={index}
               className={`w-4 h-4 ${
-                index < review.rating ? "text-yellow-400 fill-current" : "text-gray-200"
+                index < review.rating
+                  ? "text-yellow-400 fill-current"
+                  : "text-gray-200"
               }`}
             />
           ))}
         </div>
       </div>
-      <p className="text-sm text-gray-700 mt-3 leading-relaxed">{displayText}</p>
+      <p className="text-sm text-gray-700 mt-3 leading-relaxed">
+        {displayText}
+      </p>
       {review.response_by_owner === "yes" ? (
-        <p className="mt-2 text-xs font-medium text-green-600">Owner responded</p>
+        <p className="mt-2 text-xs font-medium text-green-600">
+          Owner responded
+        </p>
       ) : null}
     </div>
   );

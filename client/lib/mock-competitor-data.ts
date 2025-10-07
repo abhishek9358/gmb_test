@@ -9,49 +9,56 @@ export const yourBusinessEntity: ReviewEntity = {
       date: "2 days ago",
       response_by_owner: "yes",
       author: "Priya K.",
-      review_text: "Incredible service from start to finish. The team is proactive and professional.",
+      review_text:
+        "Incredible service from start to finish. The team is proactive and professional.",
     },
     {
       rating: 4,
       date: "5 days ago",
       response_by_owner: "no",
       author: "Daniel T.",
-      review_text: "Good experience overall though scheduling took a bit longer than expected.",
+      review_text:
+        "Good experience overall though scheduling took a bit longer than expected.",
     },
     {
       rating: 5,
       date: "1 week ago",
       response_by_owner: "yes",
       author: "Kimberly W.",
-      review_text: "Fast responses and thoughtful support across all of our campaigns.",
+      review_text:
+        "Fast responses and thoughtful support across all of our campaigns.",
     },
     {
       rating: 3,
       date: "2 weeks ago",
       response_by_owner: "yes",
       author: "Marco R.",
-      review_text: "Solid results but onboarding could be smoother for new teammates.",
+      review_text:
+        "Solid results but onboarding could be smoother for new teammates.",
     },
     {
       rating: 4,
       date: "3 weeks ago",
       response_by_owner: "no",
       author: "Shalini P.",
-      review_text: "Helpful insights into customer journeys and review follow-ups.",
+      review_text:
+        "Helpful insights into customer journeys and review follow-ups.",
     },
     {
       rating: 5,
       date: "1 month ago",
       response_by_owner: "yes",
       author: "Ethan L.",
-      review_text: "We saw a clear uplift in review volume within just a few weeks.",
+      review_text:
+        "We saw a clear uplift in review volume within just a few weeks.",
     },
     {
       rating: 2,
       date: "5 weeks ago",
       response_by_owner: "no",
       author: "Laura M.",
-      review_text: "Support was slow for a configuration change we urgently needed.",
+      review_text:
+        "Support was slow for a configuration change we urgently needed.",
     },
     {
       rating: 4,
@@ -65,7 +72,8 @@ export const yourBusinessEntity: ReviewEntity = {
       date: "3 months ago",
       response_by_owner: "yes",
       author: "Geeta B.",
-      review_text: "Love the analytics dashboards. They keep the team aligned weekly.",
+      review_text:
+        "Love the analytics dashboards. They keep the team aligned weekly.",
     },
     {
       rating: 4,
@@ -86,7 +94,8 @@ export const yourBusinessEntity: ReviewEntity = {
       date: "6 months ago",
       response_by_owner: "yes",
       author: "Gordon F.",
-      review_text: "Onboarding materials made it easy for our franchise partners.",
+      review_text:
+        "Onboarding materials made it easy for our franchise partners.",
     },
   ],
 };
@@ -129,7 +138,8 @@ export const competitorCatalog: Record<string, ReviewEntity> = {
         date: "3 weeks ago",
         response_by_owner: "yes",
         author: "Sasha V.",
-        review_text: "Kids loved the play area which makes visits easier for us.",
+        review_text:
+          "Kids loved the play area which makes visits easier for us.",
       },
       {
         rating: 5,
@@ -198,14 +208,16 @@ export const competitorCatalog: Record<string, ReviewEntity> = {
         date: "6 days ago",
         response_by_owner: "no",
         author: "Melissa H.",
-        review_text: "Follow-up instructions could be clearer for first-time patients.",
+        review_text:
+          "Follow-up instructions could be clearer for first-time patients.",
       },
       {
         rating: 5,
         date: "1 week ago",
         response_by_owner: "yes",
         author: "Riya S.",
-        review_text: "Loved the telehealth option before the in-person appointment.",
+        review_text:
+          "Loved the telehealth option before the in-person appointment.",
       },
       {
         rating: 2,
@@ -240,7 +252,8 @@ export const competitorCatalog: Record<string, ReviewEntity> = {
         date: "2 months ago",
         response_by_owner: "yes",
         author: "Trent B.",
-        review_text: "Plenty of specialists under one roof—which is convenient.",
+        review_text:
+          "Plenty of specialists under one roof—which is convenient.",
       },
       {
         rating: 5,
@@ -288,7 +301,8 @@ export const competitorCatalog: Record<string, ReviewEntity> = {
         date: "1 week ago",
         response_by_owner: "no",
         author: "Noah G.",
-        review_text: "Loved the facial treatment but wish sessions were longer.",
+        review_text:
+          "Loved the facial treatment but wish sessions were longer.",
       },
       {
         rating: 5,

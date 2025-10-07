@@ -1,4 +1,10 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface CompetitorSelectorProps {
   options: { place_id: string; place_name: string }[];
@@ -6,7 +12,11 @@ interface CompetitorSelectorProps {
   onValueChange: (value: string) => void;
 }
 
-export function CompetitorSelector({ options, value, onValueChange }: CompetitorSelectorProps) {
+export function CompetitorSelector({
+  options,
+  value,
+  onValueChange,
+}: CompetitorSelectorProps) {
   return (
     <div className="w-72">
       <Select value={value} onValueChange={onValueChange}>

@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
 interface PlaceIdInputProps {
@@ -8,7 +16,10 @@ interface PlaceIdInputProps {
   isLoading?: boolean;
 }
 
-export function PlaceIdInput({ onSubmit, isLoading = false }: PlaceIdInputProps) {
+export function PlaceIdInput({
+  onSubmit,
+  isLoading = false,
+}: PlaceIdInputProps) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
 
@@ -36,11 +47,15 @@ export function PlaceIdInput({ onSubmit, isLoading = false }: PlaceIdInputProps)
         <DialogHeader>
           <DialogTitle>Add competitor by Place ID</DialogTitle>
           <DialogDescription>
-            Enter a valid Google Business Place ID to import competitor review data.
+            Enter a valid Google Business Place ID to import competitor review
+            data.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
-          <label htmlFor="place-id" className="text-sm font-medium text-muted-foreground">
+          <label
+            htmlFor="place-id"
+            className="text-sm font-medium text-muted-foreground"
+          >
             Place ID
           </label>
           <Input
@@ -52,7 +67,11 @@ export function PlaceIdInput({ onSubmit, isLoading = false }: PlaceIdInputProps)
           />
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={isLoading}>
+          <Button
+            variant="outline"
+            onClick={() => setOpen(false)}
+            disabled={isLoading}
+          >
             Cancel
           </Button>
           <Button onClick={handleSubmit} disabled={isLoading}>

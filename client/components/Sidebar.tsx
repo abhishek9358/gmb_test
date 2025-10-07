@@ -21,9 +21,21 @@ const navigationItems = [
     icon: BarChart3,
   },
   { to: "/reports", label: "Reports", icon: BarChart3 },
-  { to: "/analytics/search-console/overview", label: "GSC Overview", icon: BarChart3 },
-  { to: "/analytics/search-console/performance", label: "GSC Performance", icon: BarChart3 },
-  { to: "/analytics/search-console/indexing", label: "GSC Indexing", icon: BarChart3 },
+  {
+    to: "/analytics/search-console/overview",
+    label: "GSC Overview",
+    icon: BarChart3,
+  },
+  {
+    to: "/analytics/search-console/performance",
+    label: "GSC Performance",
+    icon: BarChart3,
+  },
+  {
+    to: "/analytics/search-console/indexing",
+    label: "GSC Indexing",
+    icon: BarChart3,
+  },
   { to: "/customers", label: "Customers", icon: Users },
   { to: "/settings", label: "Settings", icon: Settings },
 ];

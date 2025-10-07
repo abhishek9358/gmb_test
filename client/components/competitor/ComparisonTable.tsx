@@ -51,7 +51,11 @@ const formatValue = (value: number, formatter?: (value: number) => string) => {
   return value.toFixed(1);
 };
 
-export function ComparisonTable({ metrics, yourLabel, competitorLabel }: ComparisonTableProps) {
+export function ComparisonTable({
+  metrics,
+  yourLabel,
+  competitorLabel,
+}: ComparisonTableProps) {
   return (
     <div className="bg-white border border-gray-200 rounded-lg">
       <div className="grid grid-cols-4 gap-4 p-4 border-b border-gray-200 text-sm font-semibold text-gray-500 uppercase tracking-wide">
@@ -64,11 +68,17 @@ export function ComparisonTable({ metrics, yourLabel, competitorLabel }: Compari
         {metrics.map((metric) => {
           const delta = metric.competitorValue - metric.yourValue;
           const formattedYour = formatValue(metric.yourValue, metric.format);
-          const formattedCompetitor = formatValue(metric.competitorValue, metric.format);
+          const formattedCompetitor = formatValue(
+            metric.competitorValue,
+            metric.format,
+          );
           const formattedAll = formatValue(metric.allValue, metric.format);
 
           return (
-            <div key={metric.key} className="grid grid-cols-4 gap-4 p-4 text-sm text-gray-700">
+            <div
+              key={metric.key}
+              className="grid grid-cols-4 gap-4 p-4 text-sm text-gray-700"
+            >
               <div className="font-medium text-gray-900">{metric.label}</div>
               <div>{formattedYour}</div>
               <div className="flex items-center gap-2">

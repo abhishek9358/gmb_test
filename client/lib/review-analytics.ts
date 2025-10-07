@@ -28,8 +28,7 @@ export interface ReviewEntity {
   reviews: ReviewRecord[];
 }
 
-export interface NormalizedReviewEntity
-  extends Omit<ReviewEntity, "reviews"> {
+export interface NormalizedReviewEntity extends Omit<ReviewEntity, "reviews"> {
   reviews: ParsedReviewRecord[];
 }
 
@@ -47,7 +46,10 @@ const UNIT_TO_DAYS: Record<string, number> = {
 };
 
 const sanitizeRelativeString = (value: string) =>
-  value.toLowerCase().replace(/edited\s+/g, "").trim();
+  value
+    .toLowerCase()
+    .replace(/edited\s+/g, "")
+    .trim();
 
 export const relativeStringToDate = (
   value: string,
@@ -133,7 +135,9 @@ export interface RatingBucket {
   percentage: number;
 }
 
-export const buildRatingBuckets = (reviews: ParsedReviewRecord[]): RatingBucket[] => {
+export const buildRatingBuckets = (
+  reviews: ParsedReviewRecord[],
+): RatingBucket[] => {
   const total = reviews.length || 1;
   return [5, 4, 3, 2, 1].map((rating) => {
     const count = reviews.filter((review) => review.rating === rating).length;
@@ -166,14 +170,14 @@ export const calculateMetrics = (
   const averageRating =
     totalReviews === 0
       ? 0
-      :
-        filteredReviews.reduce((sum, review) => sum + review.rating, 0) /
+      : filteredReviews.reduce((sum, review) => sum + review.rating, 0) /
         totalReviews;
 
   const responded = filteredReviews.filter(
     (review) => review.response_by_owner === "yes",
   ).length;
-  const responseRate = totalReviews === 0 ? 0 : (responded / totalReviews) * 100;
+  const responseRate =
+    totalReviews === 0 ? 0 : (responded / totalReviews) * 100;
 
   const monthlyAverage = months === 0 ? 0 : totalReviews / months;
 
@@ -191,11 +195,12 @@ export const calculateMetrics = (
   const trendPercentage =
     previousReviews.length === 0
       ? null
-      : ((totalReviews - previousReviews.length) / previousReviews.length) * 100;
+      : ((totalReviews - previousReviews.length) / previousReviews.length) *
+        100;
 
   const last30DayCutoff = startOfDay(subDays(referenceDate, 30));
-  const last30DayReviews = filteredReviews.filter((review) =>
-    !isBefore(review.parsedDate, last30DayCutoff),
+  const last30DayReviews = filteredReviews.filter(
+    (review) => !isBefore(review.parsedDate, last30DayCutoff),
   ).length;
 
   const highestRatingCount = filteredReviews.filter(
@@ -257,5 +262,4 @@ export const aggregateMetrics = (
   entities: ParsedReviewRecord[],
   months: number,
   referenceDate: Date = new Date(),
-) =>
-  calculateMetrics(entities, entities, months, referenceDate);
+) => calculateMetrics(entities, entities, months, referenceDate);

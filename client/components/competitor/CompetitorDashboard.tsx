@@ -62,9 +62,7 @@ const buildColorMap = (entities: NormalizedReviewEntity[]) => {
 };
 
 const sortReviewsByDateDesc = (reviews: ParsedReviewRecord[]) =>
-  [...reviews].sort(
-    (a, b) => b.parsedDate.getTime() - a.parsedDate.getTime(),
-  );
+  [...reviews].sort((a, b) => b.parsedDate.getTime() - a.parsedDate.getTime());
 
 export function CompetitorDashboard() {
   const referenceDate = useMemo(() => new Date(), []);
@@ -76,16 +74,13 @@ export function CompetitorDashboard() {
       .map((entity) => normalizeReviewEntity(entity, referenceDate));
   }, [referenceDate]);
 
-  const [competitors, setCompetitors] = useState<NormalizedReviewEntity[]>(
-    initialCompetitors,
-  );
+  const [competitors, setCompetitors] =
+    useState<NormalizedReviewEntity[]>(initialCompetitors);
   const [selectedCompetitorId, setSelectedCompetitorId] = useState(
     initialCompetitors[0]?.place_id ?? "",
   );
   const [months, setMonths] = useState<number>(6);
-  const [chartMode, setChartMode] = useState<"single" | "comparison">(
-    "single",
-  );
+  const [chartMode, setChartMode] = useState<"single" | "comparison">("single");
   const [isLoading, setIsLoading] = useState(false);
 
   const yourBusiness = useMemo(
@@ -130,13 +125,17 @@ export function CompetitorDashboard() {
 
   const yourMetrics = useMemo(
     () =>
-      calculateMetrics(yourFiltered, yourBusiness.reviews, months, referenceDate),
+      calculateMetrics(
+        yourFiltered,
+        yourBusiness.reviews,
+        months,
+        referenceDate,
+      ),
     [yourFiltered, yourBusiness, months, referenceDate],
   );
 
   const aggregatedFiltered = useMemo(
-    () =>
-      competitorAnalytics.flatMap((analytics) => analytics.filtered),
+    () => competitorAnalytics.flatMap((analytics) => analytics.filtered),
     [competitorAnalytics],
   );
 
@@ -197,10 +196,11 @@ export function CompetitorDashboard() {
   );
 
   const competitorOptions = useMemo(
-    () => competitors.map((competitor) => ({
-      place_id: competitor.place_id,
-      place_name: competitor.place_name,
-    })),
+    () =>
+      competitors.map((competitor) => ({
+        place_id: competitor.place_id,
+        place_name: competitor.place_name,
+      })),
     [competitors],
   );
 
@@ -256,11 +256,7 @@ export function CompetitorDashboard() {
         inverse: true,
       },
     ],
-    [
-      aggregatedMetrics,
-      selectedMetrics,
-      yourMetrics,
-    ],
+    [aggregatedMetrics, selectedMetrics, yourMetrics],
   );
 
   const handleAddCompetitor = async (placeId: string) => {
@@ -549,7 +545,8 @@ export function CompetitorDashboard() {
                     <Star className="w-4 h-4 text-yellow-400 fill-current" />
                   </div>
                   <span className="text-gray-500">
-                    {formatInteger(bucket.count)} ({bucket.percentage.toFixed(0)}%)
+                    {formatInteger(bucket.count)} (
+                    {bucket.percentage.toFixed(0)}%)
                   </span>
                 </div>
                 <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
@@ -577,7 +574,9 @@ export function CompetitorDashboard() {
 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Latest reviews</h2>
+          <h2 className="text-xl font-semibold text-gray-900">
+            Latest reviews
+          </h2>
           <Button variant="link" className="px-0" asChild>
             <Link to="/reviews">Read more</Link>
           </Button>
