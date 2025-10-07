@@ -412,7 +412,7 @@ export function CompetitorDashboard() {
       label: "Response Rate",
       value: formatPercentage(selectedMetrics.responseRate),
       icon: Reply,
-      helper: `${formatInteger(selectedMetrics.last30DayReviews)} replies in last 30 days`,
+      helper: `${formatInteger(selectedMetrics.last30DayReviews)} reviews in last 30 days`,
     },
     {
       key: "monthly-average",
