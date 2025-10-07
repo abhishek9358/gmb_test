@@ -8,7 +8,6 @@ import {
   BarChart3,
   Settings,
   Users,
-  FileText,
 } from "lucide-react";
 
 const navigationItems = [
