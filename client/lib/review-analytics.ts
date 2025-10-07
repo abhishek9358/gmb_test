@@ -179,7 +179,7 @@ export const calculateMetrics = (
 
   const rangeStart = startOfDay(subMonths(referenceDate, months));
   const previousRangeEnd = startOfDay(subDays(rangeStart, 1));
-  const previousRangeStart = startOfDay(subMonths(previousRangeEnd, months - 1));
+  const previousRangeStart = startOfDay(subMonths(rangeStart, months));
 
   const previousReviews = allReviews.filter((review) =>
     isWithinInterval(review.parsedDate, {
